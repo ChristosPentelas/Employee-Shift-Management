@@ -31,6 +31,13 @@
     </scm>
     <properties>
         <java.version>21</java.version>
+        <!-- spring-boot:run starts the app with the "local" profile, which is
+             what loads application-local.properties. Only this goal reads it:
+             "mvnw test" and "java -jar" do not (B13).
+             It is the plugin's own property, so a -D on the command line
+             replaces it; keep "local" in the list, it holds the credentials:
+               mvnw spring-boot:run -Dspring-boot.run.profiles=local,demo (B90) -->
+        <spring-boot.run.profiles>local</spring-boot.run.profiles>
     </properties>
     <dependencies>
         <dependency>
@@ -132,13 +139,11 @@
                             <artifactId>lombok</artifactId>
                         </exclude>
                     </excludes>
-                    <!-- spring-boot:run starts the app with the "local" profile,
-                         which is what loads application-local.properties.
-                         Only this goal reads it: "mvnw test" and "java -jar"
-                         do not (B13). -->
-                    <profiles>
-                        <profile>local</profile>
-                    </profiles>
+                    <!-- The Spring profiles for spring-boot:run come from the
+                         spring-boot.run.profiles property in <properties>
+                         above, not from a <profiles> list here: a value
+                         written here could not be changed from the command
+                         line (B90). -->
                 </configuration>
             </plugin>
 

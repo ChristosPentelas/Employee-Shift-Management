@@ -134,6 +134,32 @@ Log in with the email and password you set in `app.first-supervisor.*`, and
 change that password from the profile screen. Then add employees from the
 employees screen.
 
+### Optional: a separate demo database
+
+For screenshots, or to try out paging by hand, the backend can run against a
+second database, `employee_shift_demo`, so your own data stays untouched.
+Create it once, logged in to MySQL as an administrator (root), and give the
+user from `application-local.properties` access to it. Without the `GRANT`
+the backend stops with "Access denied ... to database 'employee_shift_demo'":
+
+```sql
+CREATE DATABASE employee_shift_demo;
+-- Same rights as on employee_shift_db; SHOW GRANTS FOR 'your_app_user'@'localhost'; lists them.
+GRANT ALL PRIVILEGES ON employee_shift_demo.* TO 'your_app_user'@'localhost';
+```
+
+Then start the backend with the `demo` profile next to `local` (`local` still
+supplies your MySQL login and the JWT secret):
+
+```bash
+cd backend
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local,demo
+# Windows PowerShell: .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local,demo"
+```
+
+Flyway creates the tables on the first start. To start over, drop the database
+and create it again.
+
 ## Running the tests
 
 Start Docker first: the integration tests run against a temporary MySQL

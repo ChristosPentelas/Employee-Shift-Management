@@ -239,6 +239,34 @@ Fix idea: decide first (owner): hide it like the dialog, or hide it with a
 "show" eye button so the supervisor can check what they typed. Then make
 `_register` `Future<void>`. One change each.
 
+**B90 · LOW · No demo data for screenshots or for trying paging by hand** — found 2026-11-08
+Where: the backend has no way to fill a database except by hand; only
+`FirstSupervisorSeeder` creates anything.
+Why it matters: screenshots for GitHub need a company that looks in use, and
+no list can be seen paging until it holds more than one page (news 20; leaves,
+chat, inbox and sent 50; staff 100, B26). Integration tests check paging; this
+is for seeing it.
+Decided (owner, 2026-11-08): a separate `employee_shift_demo` database, and two
+tiers - a small realistic set for screenshots, and a bulk set for paging.
+Plan, one change each:
+- **90a** `demo` profile pointing at `employee_shift_demo`; the run profiles
+  move to the plugin's `spring-boot.run.profiles` property so the command line
+  can add `demo`. No seeder yet.
+- **90b** `DemoDataSeeder` (`@Profile("demo")`): the screenshot set, created
+  through the services so every rule applies; skips when already seeded.
+- **90c** spread the seeded message and news times over days. `@PrePersist`
+  stamps them "now" and the columns are `updatable = false`, so this needs a
+  plain SQL `UPDATE`; it must keep their server-zone convention (B71).
+- **90d** refuse to seed unless `SELECT DATABASE()` is the configured demo
+  database.
+- **90e** the bulk set behind a `demo-bulk` profile, every list past its page
+  size, with its own "already seeded" check.
+Not doing: a Flyway migration (it would reach every database) or a fake-data
+library (hand-written name lists are enough).
+**90a done** (`build(backend): run against a separate demo database (B90)`):
+`-Dspring-boot.run.profiles=local,demo` reads `application-demo.properties`,
+which only replaces the datasource URL; plain `spring-boot:run` is unchanged.
+
 **B45 · MEDIUM · Two edits of the same row overwrite each other without warning** — found 2026-10-01
 Where: `ShiftService.updateShift`, `NewsItemService.updateNewsItem`,
 `LeaveRequestService.updateLeaveRequest`, `UserService.updateUser`; no entity
