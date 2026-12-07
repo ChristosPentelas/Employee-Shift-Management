@@ -1,4 +1,4 @@
-# Employee Shift Management
+# Employee Management App
 
 A mobile app for planning a company's work shifts. Supervisors set up the
 staff accounts, plan everyone's shifts and approve leave. Employees check
