@@ -8,7 +8,10 @@ with colleagues.
 The app's user interface is in Greek.
 
 <p align="center">
-  <img src="docs/screenshots/HomeScreen.png" alt="The dashboard after logging in" width="320">
+  <img src="docs/screenshots/LoginScreen.png" alt="Login screen" width="200">
+  <img src="docs/screenshots/HomeScreen.png" alt="The dashboard after logging in" width="200">
+  <img src="docs/screenshots/ShiftsScreen.png" alt="Monthly shift calendar" width="200">
+  <img src="docs/screenshots/NewsScreen.png" alt="Company news feed" width="200">
 </p>
 
 ## Features
