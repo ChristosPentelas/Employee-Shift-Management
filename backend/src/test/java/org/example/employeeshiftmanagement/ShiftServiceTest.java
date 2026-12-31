@@ -2,6 +2,7 @@ package org.example.employeeshiftmanagement;
 
 import org.example.employeeshiftmanagement.exception.ConflictException;
 import org.example.employeeshiftmanagement.exception.ProblemTypes;
+import org.example.employeeshiftmanagement.exception.ResourceNotFoundException;
 import org.example.employeeshiftmanagement.model.LeaveStatus;
 import org.example.employeeshiftmanagement.model.Shift;
 import org.example.employeeshiftmanagement.repository.LeaveRequestRepository;
@@ -210,5 +211,15 @@ class ShiftServiceTest {
         InOrder order = inOrder(userService, leaveRequestRepository);
         order.verify(userService).findLockedUserById(7);
         order.verify(leaveRequestRepository).existsCovering(7, LeaveStatus.APPROVED, DAY);
+    }
+
+    @Test
+    void deletingAMissingShiftIsRejected() {
+
+        ResourceNotFoundException e = assertThrows(ResourceNotFoundException.class,
+                () -> shiftService.deleteShift(99));
+
+        assertEquals("Shift not found: 99", e.getMessage());
+        verify(shiftRepository, never()).deleteById(any());
     }
 }
